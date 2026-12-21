@@ -1,0 +1,2 @@
+policy,seed,t,phase,b,k,q1,q2,x,y,r1,r2,jobs,duplicate
+transfer,7,110,rush,22,2,0.20,0.75,A,B,10,20,2,0
