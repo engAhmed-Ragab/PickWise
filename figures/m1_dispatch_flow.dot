@@ -1,0 +1,32 @@
+digraph Dispatch {
+    graph [bgcolor="#FFFFFF", rankdir=TB, pad=0.24, nodesep=0.28, ranksep=0.45,
+           labelloc=t, label="PickWise | Warehouse dispatch model\nOne round, simultaneous private choices", 
+           fontname="DejaVu Sans Bold", fontsize=24, fontcolor="#123C53"];
+    node [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled",
+          color="#A6C7D5", fillcolor="#F0F7F9", fontcolor="#193550", margin="0.2,0.14"];
+    edge [fontname="DejaVu Sans", fontsize=11, fontcolor="#385870", color="#39889A", penwidth=1.5, arrowsize=0.8];
+    phase [label="Post order values and transfer rule\nphase_for(t, policy)", fillcolor="#123C53", color="#123C53", fontcolor="#FFFFFF"];
+    r1 [label="Robot 1\nSelect A, B or W privately"];
+    r2 [label="Robot 2\nSelect A, B or W privately"];
+    {rank=same; r1; r2;}
+    phase -> r1;
+    phase -> r2;
+    resolve [label="Commit both actions\nresolve(x, y, b, k)", fillcolor="#D7F1EC", color="#1C9C8E", penwidth=1.8];
+    r1 -> resolve [label=" x "];
+    r2 -> resolve [label=" y "];
+    check [shape=diamond, style=filled, label="Joint action?", fillcolor="#FFFFFF"];
+    resolve -> check;
+    wait [label="Wait involved\n0 or 1 jobs\nFull reward for solo claimant"];
+    duplicate [label="Same non-wait order\n1 job; half value minus 2 each\nDuplicate = 1", fillcolor="#FDF2E6", color="#D6A36F"];
+    split [label="Different orders\n2 jobs; A earns 8 + k\nB earns b - k", fillcolor="#E8F7EF", color="#79BB9F"];
+    {rank=same; wait; duplicate; split;}
+    check -> wait [label=" W present"];
+    check -> duplicate [label=" A/A or B/B"];
+    check -> split [label=" A/B or B/A"];
+    log [label="Return (r1, r2, jobs, duplicate)\nM5 logs outcomes; M4 updates beliefs", fillcolor="#123C53", color="#123C53", fontcolor="#FFFFFF"];
+    wait -> log;
+    duplicate -> log;
+    split -> log;
+    next [label="Next round: fresh orders", shape=box, fillcolor="#F0F7F9"];
+    log -> next;
+}
